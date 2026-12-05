@@ -83,16 +83,17 @@ docs/           this specification and other notes
 All PHP versions and extensions come from the `shivammathur/php` and
 `shivammathur/extensions` taps, declared in the Brewfile (no pecl).
 
-- [x] `shivammathur/php/php@8.5` (default; keg-only, so `bin/install` runs `brew link --force --overwrite php@8.5`
-  before installing Composer and Valet)
+- [x] `shivammathur/php/php@8.6` (default; `bin/install` unlinks the other versions and runs
+  `brew link --force --overwrite php@8.6` before installing Composer and Valet)
+- [x] `shivammathur/php/php@8.5`
 - [x] `shivammathur/php/php@8.4`
 - [x] `shivammathur/php/php@8.3`
-- [x] Extensions for each version above (`<ext>@8.5`, `<ext>@8.4`, `<ext>@8.3`):
+- [x] Extensions for each version above (`<ext>@8.6`, `<ext>@8.5`, `<ext>@8.4`, `<ext>@8.3`):
   `phpredis`, `xdebug`, `imagick`, `memcached`, `pcov`
 - [x] Default: `pcov` enabled, `xdebug` installed but disabled. `xdebug-on` / `xdebug-off`
   shell functions toggle it for the active PHP version.
 - [x] Composer via the official installer (checksum verified) into `/opt/homebrew/bin/composer`,
-  not the brew formula: that formula depends on core `php`, which would be linked over `php@8.5`.
+  not the brew formula: that formula depends on core `php`, which would be linked over `php@8.6`.
   `bin/update` runs `composer self-update`.
 - [x] Global Composer packages: `laravel/pint`, `laravel/valet`, `laravel/envoy`,
   `spatie/phpunit-watcher`, `cpx/cpx`
@@ -102,8 +103,9 @@ All PHP versions and extensions come from the `shivammathur/php` and
   entry lives in `.exports`, after the Composer bin dir. `laravel new` offers its own updates.
 - [x] `valet install`; switch versions per project with `valet use php@8.x`
 
-Note: the tap's unversioned `php` formula already tracks the newest release (8.6), so the
-Brewfile always uses explicit `php@8.x` names.
+Note: the tap's unversioned `php` formula tracks the newest release, so the Brewfile always
+uses explicit `php@8.x` names. Until 8.7 ships, `php@8.6` is an alias of that formula (not
+keg-only); once 8.7 is out it becomes its own versioned formula and `bin/install` picks it up.
 
 ### Node
 - [x] `fnm` via brew, `fnm install --lts`, `fnm default lts-latest`

@@ -2,14 +2,14 @@
 #
 # Enable or disable Xdebug for Homebrew PHP (shivammathur/extensions).
 #
-#   xdebug on|off|status [8.5|8.4|8.3|all]    default: the active `php` version
+#   xdebug on|off|status [8.6|8.5|8.4|8.3|all]    default: the active `php` version
 #
 # Disabling renames conf.d/<prio>-xdebug.ini to .ini.disabled, so PHP no longer loads it.
 # Set XDEBUG_NO_RESTART=1 to skip restarting Valet afterwards.
 
 set -euo pipefail
 
-VERSIONS_ALL="8.5 8.4 8.3"
+VERSIONS_ALL="8.6 8.5 8.4 8.3"
 CONF_ROOT="$(brew --prefix)/etc/php"
 
 usage() { echo "usage: $(basename "$0") on|off|status [version|all]" >&2; exit 1; }

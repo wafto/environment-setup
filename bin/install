@@ -11,7 +11,8 @@ DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 BACKUP_DIR="$HOME/.environment-setup-backup/$(date +%Y%m%d-%H%M%S)"
 BACKUP_USED=0
 
-PHP_DEFAULT="8.5"
+PHP_DEFAULT="8.6"
+PHP_VERSIONS=(8.6 8.5 8.4 8.3)
 COMPOSER_GLOBALS=(
     laravel/pint
     laravel/valet
@@ -188,6 +189,10 @@ setup_php() {
         warn "php@$PHP_DEFAULT is not installed (Brewfile failed?), skipping PHP setup"
         return 1
     fi
+    local v
+    for v in "${PHP_VERSIONS[@]}"; do
+        [[ "$v" == "$PHP_DEFAULT" ]] || brew unlink "php@$v" &>/dev/null || true
+    done
     brew link --force --overwrite "php@$PHP_DEFAULT" >/dev/null
     hash -r
     success "php → $(php -r 'echo PHP_VERSION;')"
