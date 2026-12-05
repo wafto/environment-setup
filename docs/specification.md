@@ -116,11 +116,13 @@ Brewfile always uses explicit `php@8.x` names.
 ### Rust
 - [x] `rustup` via `curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh`
   (run with `-y --no-modify-path`; `~/.cargo/bin` is on `PATH` in `.exports`). Default
-  profile: stable `rustc`, `cargo`, `clippy`, `rustfmt`. `rustup update` keeps it current.
+  profile: stable `rustc`, `cargo`, `clippy`, `rustfmt`. When already installed,
+  `bin/install` runs `rustup update` instead.
 - Not the brew `rust`/`rustup` formulae: the official installer is the upstream path.
 
 ### Go
-- [x] `go` via brew; `~/go/bin` (binaries from `go install`) on `PATH` in `.exports`
+- [x] `go` via brew (`brew bundle` upgrades it when outdated); `~/go/bin` (binaries from
+  `go install`) on `PATH` in `.exports`
 
 ### Mobile
 - [x] Android Studio — installed manually (bundles its own JDK)

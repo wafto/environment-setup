@@ -274,7 +274,9 @@ setup_node() {
 # symlinks; ~/.cargo/bin is put on PATH in home/.exports.
 setup_rust() {
     step "Rust (rustup)"
-    if [[ ! -x "$HOME/.cargo/bin/rustup" ]]; then
+    if [[ -x "$HOME/.cargo/bin/rustup" ]]; then
+        "$HOME/.cargo/bin/rustup" update || warn "rustup update failed"
+    else
         curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path
     fi
     success "$("$HOME/.cargo/bin/rustc" --version) is the default"
