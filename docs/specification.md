@@ -120,7 +120,7 @@ Brewfile always uses explicit `php@8.x` names.
 - Not the brew `rust`/`rustup` formulae: the official installer is the upstream path.
 
 ### Go
-- [x] `go` via brew
+- [x] `go` via brew; `~/go/bin` (binaries from `go install`) on `PATH` in `.exports`
 
 ### Mobile
 - [x] Android Studio — installed manually (bundles its own JDK)

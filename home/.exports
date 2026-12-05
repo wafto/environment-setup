@@ -14,6 +14,9 @@ export PATH="$HOME/.composer/vendor/bin:$HOME/.config/composer/vendor/bin:$PATH"
 # Rust toolchains and cargo-installed binaries (rustup)
 export PATH="$HOME/.cargo/bin:$PATH"
 
+# Go binaries from `go install` (default GOPATH is ~/go)
+export PATH="$HOME/go/bin:$PATH"
+
 # Laravel CLI (after Composer, so it wins over any old Composer-based `laravel`)
 export PATH="$HOME/.laravel/bin:$PATH"
 
