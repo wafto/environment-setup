@@ -20,7 +20,7 @@ Status legend:
 - Apple Silicon first (`/opt/homebrew`).
 - The repo can live anywhere; scripts resolve their own location. `~/environment-setup` is the suggested clone path.
 - No secrets in the repo (git identity, tokens, SSH keys stay local/untracked).
-- Never destroy existing config: files replaced by symlinks are backed up first (§10).
+- Never destroy existing config: files replaced by symlinks are backed up first (§9).
 
 **Non-goals**
 - Installing Xcode.app itself (too large; install manually from the App Store if needed).
@@ -33,7 +33,7 @@ Status legend:
 ## 2. Repository layout
 
 ```
-bin/            executable entry points (install, update, migrate-from-herd) and helpers
+bin/            executable entry points (install, update) and helpers
                 (xdebug, exclude-from-spotlight)
 config/         Brewfile and app config (ghostty, zed, vscode, oh-my-posh theme, ...)
 home/           dotfiles symlinked into ~ (.zshrc, .aliases, .gitconfig, ...)
@@ -96,7 +96,7 @@ All PHP versions and extensions come from the `shivammathur/php` and
   `bin/update` runs `composer self-update`.
 - [x] Global Composer packages: `laravel/installer`, `laravel/pint`, `laravel/valet`,
   `laravel/envoy`, `spatie/phpunit-watcher`, `cpx/cpx`
-- [x] `valet install` (after Herd is removed, see §6); switch versions per project with `valet use php@8.x`
+- [x] `valet install`; switch versions per project with `valet use php@8.x`
 
 Note: the tap's unversioned `php` formula already tracks the newest release (8.6), so the
 Brewfile always uses explicit `php@8.x` names.
@@ -120,25 +120,7 @@ Brewfile always uses explicit `php@8.x` names.
 
 ---
 
-## 6. Herd migration (one-time, `bin/migrate-from-herd`)
-
-Herd currently provides `php`, `composer` and Node (via its own nvm), and its `bin`
-directory comes first in `PATH`. This only applies to the current machine; a fresh Mac
-has no Herd, so it lives in a separate script, not in `bin/install`.
-
-- [x] Run **before** `valet install` (Herd and Valet both claim ports 80/443 and `.test` DNS)
-- [x] Record parked paths, linked sites and secured sites from Herd's Valet config into
-  `herd-sites.txt` in the backup directory, and print them at the end
-- [x] Stop and quit Herd, remove its root helper (`/Library/LaunchDaemons/de.beyondco.herd.helper.plist`,
-  `/Library/PrivilegedHelperTools/de.beyondco.herd.helper`)
-- [x] Uninstall without deleting: `/Applications/Herd.app` goes to the Trash and
-  `~/Library/Application Support/Herd` moves to `~/.environment-setup-backup/<timestamp>-herd/`
-- [x] Herd's `PATH`, `HERD_PHP_*_INI_SCAN_DIR` and nvm lines disappear when `~/.zshrc` is
-  replaced by the repo's version (the old file is backed up, §10)
-
----
-
-## 7. Databases and services
+## 6. Databases and services
 
 - [x] DBngin (installed manually)
 - [x] TablePlus as GUI client
@@ -146,7 +128,7 @@ has no Herd, so it lives in a separate script, not in `bin/install`.
 
 ---
 
-## 8. GUI applications (Homebrew casks)
+## 7. GUI applications (Homebrew casks)
 
 - [x] ghostty — primary terminal
 - [x] claude-code
@@ -162,14 +144,14 @@ Android Studio.
 
 ---
 
-## 9. Fonts
+## 8. Fonts
 
 - [x] font-fira-code
 - [x] font-jetbrains-mono-nerd-font (needed by oh-my-posh glyphs)
 
 ---
 
-## 10. Shell configuration
+## 9. Shell configuration
 
 Shell: macOS zsh + oh-my-posh prompt + zsh-autosuggestions. No Oh My Zsh.
 
@@ -185,7 +167,7 @@ Shell: macOS zsh + oh-my-posh prompt + zsh-autosuggestions. No Oh My Zsh.
 
 ---
 
-## 11. Git configuration
+## 10. Git configuration
 
 - [x] `home/.gitconfig` → `~/.gitconfig` (aliases, default branch `main`, pull rebase, etc.)
 - [x] Identity (name/email) in untracked `~/.gitconfig.local`, included from `.gitconfig`;
@@ -194,7 +176,7 @@ Shell: macOS zsh + oh-my-posh prompt + zsh-autosuggestions. No Oh My Zsh.
 
 ---
 
-## 12. Editor and terminal configuration
+## 11. Editor and terminal configuration
 
 - [x] `config/ghostty/config` → `~/.config/ghostty/config`. Ghostty also loads
   `~/Library/Application Support/com.mitchellh.ghostty/config` (and it overrides the XDG one),
@@ -207,7 +189,7 @@ Shell: macOS zsh + oh-my-posh prompt + zsh-autosuggestions. No Oh My Zsh.
 
 ---
 
-## 13. macOS defaults
+## 12. macOS defaults
 
 `macos/set-defaults.sh`, run by the installer (asks first). Some settings need a
 logout/restart to take effect; the script says so at the end.
@@ -224,7 +206,7 @@ logout/restart to take effect; the script says so at the end.
 
 ---
 
-## 14. Update flow (`bin/update`)
+## 13. Update flow (`bin/update`)
 
 - [x] `git pull` this repo
 - [x] `brew update && brew upgrade && brew bundle && brew cleanup`
@@ -236,14 +218,13 @@ logout/restart to take effect; the script says so at the end.
 
 ---
 
-## 15. Not installing
+## 14. Not installing
 
 Rejected on purpose; the scripts ignore these.
 
 | Item | Reason |
 |---|---|
 | Oh My Zsh | Only used for git aliases; oh-my-posh draws the prompt |
-| Herd | Replaced by Homebrew PHP + Valet (§6) |
 | nvm | Replaced by fnm |
 | pecl | Replaced by `shivammathur/extensions` formulae |
 | pyenv, pyenv-virtualenv | Replaced by uv |
@@ -263,8 +244,8 @@ Rejected on purpose; the scripts ignore these.
 
 ---
 
-## 16. Open questions
+## 15. Open questions
 
-- [ ] Finder, Dock and keyboard defaults (§13): tick to enable
-- [ ] Custom app shortcuts (§13): which shortcuts
-- [ ] `~/.zshrc.local` (§10)
+- [ ] Finder, Dock and keyboard defaults (§12): tick to enable
+- [ ] Custom app shortcuts (§12): which shortcuts
+- [ ] `~/.zshrc.local` (§9)

@@ -10,7 +10,6 @@ set -euo pipefail
 DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 BACKUP_DIR="$HOME/.environment-setup-backup/$(date +%Y%m%d-%H%M%S)"
 BACKUP_USED=0
-HERD_PRESENT=0
 
 PHP_DEFAULT="8.5"
 COMPOSER_GLOBALS=(
@@ -41,7 +40,7 @@ ask() {
     [[ "$reply" =~ ^[Yy]$ ]]
 }
 
-# Move an existing file/dir/symlink into this run's backup directory (spec §10).
+# Move an existing file/dir/symlink into this run's backup directory (spec §9).
 backup_file() {
     local target="$1"
     local rel="${target#"$HOME"/}"
@@ -81,10 +80,6 @@ preflight() {
     sudo -v
     # Keep sudo alive until this script exits (brew bundle and valet can take a while).
     while true; do sudo -n true; sleep 60; kill -0 "$$" || exit; done 2>/dev/null &
-
-    if [[ -d /Applications/Herd.app ]]; then
-        HERD_PRESENT=1
-    fi
 }
 
 # --- §3 Bootstrap ------------------------------------------------------------
@@ -112,8 +107,7 @@ install_homebrew() {
     fi
 
     eval "$(/opt/homebrew/bin/brew shellenv)"
-    # Homebrew first, and nothing from Herd (it may still be on the inherited PATH).
-    PATH="$(echo "$PATH" | tr ':' '\n' | grep -v '/Herd/' | paste -sd ':' -)"
+    # Homebrew first.
     export PATH="/opt/homebrew/bin:/opt/homebrew/sbin:$PATH"
     success "Homebrew ready"
 }
@@ -146,7 +140,7 @@ install_brewfile() {
     success "Brewfile processed"
 }
 
-# --- §10 Shell -----------------------------------------------------------------
+# --- §9 Shell -----------------------------------------------------------------
 
 setup_shell() {
     step "Shell configuration"
@@ -155,7 +149,7 @@ setup_shell() {
     success "$(pretty "$HOME/.hushlogin") present"
 }
 
-# --- §11 Git -------------------------------------------------------------------
+# --- §10 Git -------------------------------------------------------------------
 
 setup_git() {
     step "Git configuration"
@@ -234,12 +228,6 @@ install_composer_globals() {
 
 install_valet() {
     step "Valet"
-    if [[ "$HERD_PRESENT" == 1 ]]; then
-        warn "Herd is installed; it conflicts with Valet (ports 80/443, .test DNS)."
-        warn "Skipping 'valet install'. Run bin/migrate-from-herd, then re-run this script."
-        return 0
-    fi
-
     local bin_dir
     bin_dir="$(composer global config bin-dir --absolute 2>/dev/null)"
     if [[ ! -x "$bin_dir/valet" ]]; then
@@ -264,7 +252,7 @@ setup_node() {
     success "Node $(fnm exec --using=default node --version) is the default"
 }
 
-# --- §12 Editors and terminal --------------------------------------------------------
+# --- §11 Editors and terminal --------------------------------------------------------
 
 setup_editors() {
     step "Ghostty"
@@ -304,7 +292,7 @@ setup_editors() {
     success "VS Code extensions processed ($missing newly installed)"
 }
 
-# --- §13 macOS -------------------------------------------------------------------------
+# --- §12 macOS -------------------------------------------------------------------------
 
 setup_macos() {
     step "Spotlight exclusions"
@@ -328,9 +316,6 @@ summary() {
     echo "  • Open a new terminal (or run: exec zsh) to load the new shell config"
     if [[ "$BACKUP_USED" == 1 ]]; then
         echo "  • Replaced files were backed up to $(pretty "$BACKUP_DIR")"
-    fi
-    if [[ "$HERD_PRESENT" == 1 ]]; then
-        echo "  • Herd is still installed: run bin/migrate-from-herd, then re-run bin/install for Valet"
     fi
     echo "  • Xdebug is off; enable it with: xdebug-on"
     echo ""

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# macOS defaults (spec §13). Safe to re-run.
+# macOS defaults (spec §12). Safe to re-run.
 # Some settings only apply after logging out or restarting.
 
 set -euo pipefail

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Keep data-heavy directories out of the Spotlight index (spec §13).
+# Keep data-heavy directories out of the Spotlight index (spec §12).
 #
 # Spotlight skips any directory containing a .metadata_never_index file, and everything
 # below it. Safe to re-run; new projects are picked up on the next run.
