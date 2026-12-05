@@ -113,6 +113,12 @@ Brewfile always uses explicit `php@8.x` names.
 ### Python
 - [x] `uv` (manages Python versions and tools; no pyenv)
 
+### Rust
+- [x] `rustup` via `curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh`
+  (run with `-y --no-modify-path`; `~/.cargo/bin` is on `PATH` in `.exports`). Default
+  profile: stable `rustc`, `cargo`, `clippy`, `rustfmt`. `rustup update` keeps it current.
+- Not the brew `rust`/`rustup` formulae: the official installer is the upstream path.
+
 ### Go
 - [x] `go` via brew
 
@@ -216,6 +222,7 @@ logout/restart to take effect; the script says so at the end.
 - [x] `brew update && brew upgrade && brew bundle && brew cleanup`
 - [x] `brew bundle cleanup` (report only, no `--force`): list installed items missing from the Brewfile
 - [x] `fnm install --lts` and set it as default
+- [ ] `rustup update`
 - [x] `composer self-update && composer global update`
 - [x] `valet restart` (picks up upgraded PHP versions)
 - [x] `softwareupdate -l` (report only, never installs)

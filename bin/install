@@ -268,6 +268,18 @@ setup_node() {
     success "Node $(fnm exec --using=default node --version) is the default"
 }
 
+# --- §5 Rust -----------------------------------------------------------------------
+
+# rustup from sh.rustup.rs. --no-modify-path because the shell profiles are repo
+# symlinks; ~/.cargo/bin is put on PATH in home/.exports.
+setup_rust() {
+    step "Rust (rustup)"
+    if [[ ! -x "$HOME/.cargo/bin/rustup" ]]; then
+        curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path
+    fi
+    success "$("$HOME/.cargo/bin/rustc" --version) is the default"
+}
+
 # --- §11 Editors and terminal --------------------------------------------------------
 
 setup_editors() {
@@ -351,6 +363,7 @@ main() {
         install_laravel_cli || warn "Laravel CLI not installed"
     fi
     setup_node || true
+    setup_rust || warn "Rust not installed"
     setup_editors
     setup_macos
     summary
