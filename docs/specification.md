@@ -145,7 +145,6 @@ Brewfile always uses explicit `php@8.x` names.
 - [x] tableplus
 - [x] zoom
 - [x] brave-browser
-- [x] codexbar
 
 Installed manually (downloaded from the vendor), not managed by the Brewfile; listed in the
 README: Zed, Visual Studio Code, Claude, ChatGPT, Docker Desktop, DBngin, Postman, Figma,
