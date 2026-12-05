@@ -94,8 +94,12 @@ All PHP versions and extensions come from the `shivammathur/php` and
 - [x] Composer via the official installer (checksum verified) into `/opt/homebrew/bin/composer`,
   not the brew formula: that formula depends on core `php`, which would be linked over `php@8.5`.
   `bin/update` runs `composer self-update`.
-- [x] Global Composer packages: `laravel/installer`, `laravel/pint`, `laravel/valet`,
-  `laravel/envoy`, `spatie/phpunit-watcher`, `cpx/cpx`
+- [x] Global Composer packages: `laravel/pint`, `laravel/valet`, `laravel/envoy`,
+  `spatie/phpunit-watcher`, `cpx/cpx`
+- [x] Laravel CLI via `curl -fsSL https://laravel.com/install.sh | sh` into `~/.laravel/bin`
+  (replaces the Composer-based `laravel/installer`, which `bin/install` removes if present).
+  Run with `LARAVEL_CLI_NO_MODIFY_PATH=1` because `~/.zshrc` is a repo symlink; the `PATH`
+  entry lives in `.exports`, after the Composer bin dir. `laravel new` offers its own updates.
 - [x] `valet install`; switch versions per project with `valet use php@8.x`
 
 Note: the tap's unversioned `php` formula already tracks the newest release (8.6), so the

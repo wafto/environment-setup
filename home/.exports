@@ -8,8 +8,11 @@ export TERM="xterm-256color"
 # User binaries (uv tools, etc.)
 export PATH="$HOME/.local/bin:$PATH"
 
-# Global Composer binaries (laravel, valet, pint, cpx, ...)
+# Global Composer binaries (valet, pint, cpx, ...)
 export PATH="$HOME/.composer/vendor/bin:$HOME/.config/composer/vendor/bin:$PATH"
+
+# Laravel CLI (after Composer, so it wins over any old Composer-based `laravel`)
+export PATH="$HOME/.laravel/bin:$PATH"
 
 # Android SDK (installed by Android Studio)
 export ANDROID_HOME="$HOME/Library/Android/sdk"

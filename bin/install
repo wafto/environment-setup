@@ -13,7 +13,6 @@ BACKUP_USED=0
 
 PHP_DEFAULT="8.5"
 COMPOSER_GLOBALS=(
-    laravel/installer
     laravel/pint
     laravel/valet
     laravel/envoy
@@ -238,6 +237,23 @@ install_valet() {
     success "Valet installed"
 }
 
+# Laravel CLI: standalone binary from laravel.com (replaces the Composer-based
+# laravel/installer). PATH is set in home/.exports, so the installer must not touch
+# ~/.zshrc, which is a symlink into this repo.
+install_laravel_cli() {
+    step "Laravel CLI"
+    if composer global show laravel/installer &>/dev/null; then
+        composer global remove --quiet laravel/installer || warn "Could not remove laravel/installer"
+        success "Removed the old Composer-based laravel/installer"
+    fi
+    if [[ -x "$HOME/.laravel/bin/laravel" ]]; then
+        success "Laravel CLI already installed ($("$HOME/.laravel/bin/laravel" --version 2>/dev/null | head -n1))"
+        return 0
+    fi
+    curl -fsSL https://laravel.com/install.sh | LARAVEL_CLI_NO_MODIFY_PATH=1 sh
+    success "Laravel CLI installed ($("$HOME/.laravel/bin/laravel" --version 2>/dev/null | head -n1))"
+}
+
 # --- §5 Node -----------------------------------------------------------------------
 
 setup_node() {
@@ -332,6 +348,7 @@ main() {
         if ! { install_composer && install_composer_globals && install_valet; }; then
             warn "PHP tooling incomplete"
         fi
+        install_laravel_cli || warn "Laravel CLI not installed"
     fi
     setup_node || true
     setup_editors
