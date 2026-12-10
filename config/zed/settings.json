@@ -7,6 +7,20 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
+  "outline_panel": {
+    "dock": "left"
+  },
+  "collaboration_panel": {
+    "dock": "left"
+  },
+  "agent": {
+    "dock": "right",
+    "favorite_models": [],
+    "model_parameters": []
+  },
+  "git_panel": {
+    "dock": "left"
+  },
   "agent_servers": {
     "claude": {
       "default_model": "opus",
@@ -41,6 +55,7 @@
     "quick_actions": false,
   },
   "project_panel": {
+    "dock": "left",
     "entry_spacing": "standard",
   },
   "tabs": {
