@@ -47,6 +47,7 @@ config gets linked and the VS Code extensions get installed. For VS Code, run
 
 - `bin/` — `install`, plus helpers `xdebug` and `exclude-from-spotlight` (`update` planned)
 - `config/` — `Brewfile`, oh-my-posh theme, Ghostty, Zed and VS Code config
-- `home/` — dotfiles symlinked into `~` (`.zshrc`, `.aliases`, `.exports`, `.functions`, `.gitconfig`)
+- `home/` — dotfiles: `.zshrc`, `.gitconfig` and `.global-gitignore` are symlinked into `~`;
+  `.zshrc` sources `.exports`, `.aliases` and `.functions` from the repo
 - `macos/` — macOS defaults
 - `docs/` — specification
