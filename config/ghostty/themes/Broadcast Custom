@@ -1,0 +1,23 @@
+# Palette tuned for background #252838 (cool indigo)
+palette = 0=#343850
+palette = 1=#e5737f
+palette = 2=#9fd08a
+palette = 3=#f0c987
+palette = 4=#7fa6f0
+palette = 5=#c49cf0
+palette = 6=#7fd3d9
+palette = 7=#c8cde3
+palette = 8=#5d6488
+palette = 9=#f28d97
+palette = 10=#b5e0a2
+palette = 11=#f7d9a3
+palette = 12=#9dbdf7
+palette = 13=#d6b7f7
+palette = 14=#9ce3e8
+palette = 15=#eef0fa
+background = #252838
+foreground = #d3d7ea
+cursor-color = #c8cde3
+cursor-text = #252838
+selection-background = #3f4566
+selection-foreground = #eef0fa

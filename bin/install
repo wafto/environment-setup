@@ -292,6 +292,7 @@ setup_rust() {
 setup_editors() {
     step "Ghostty"
     link_file "$DOTFILES_DIR/config/ghostty/config" "$HOME/.config/ghostty/config"
+    link_file "$DOTFILES_DIR/config/ghostty/themes" "$HOME/.config/ghostty/themes"
     # Ghostty also loads this file (after the XDG one), so it would override ours.
     local ghostty_macos="$HOME/Library/Application Support/com.mitchellh.ghostty/config"
     if [[ -f "$ghostty_macos" && ! -L "$ghostty_macos" ]]; then
