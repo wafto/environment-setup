@@ -60,13 +60,13 @@ brew "shivammathur/extensions/pcov@8.3"
 # --- Node (spec §5) ---
 brew "fnm"
 
-# --- Java (spec §5) — keg-only; JAVA_HOME and PATH are set in .exports (25),
-# switch per shell with `jdk 21` / `jdk 27` (.functions) ---
+# --- Java (spec §5) — keg-only; JAVA_HOME and PATH are set in .exports (latest openjdk),
+# switch per shell with `jdk 21` / `jdk 25` (.functions) ---
 brew "openjdk@25"
 brew "openjdk@21"
-# Alias of the unversioned `openjdk` (current release, not LTS); moves when 28 ships
-brew "openjdk@27"
-# Pulls in unversioned `openjdk` as a dependency; its mvn wrapper honours JAVA_HOME
+# Unversioned: current release (27 today, not LTS); moves to 28 when it ships.
+# Also a `maven` dependency, whose mvn wrapper honours JAVA_HOME
+brew "openjdk"
 brew "maven"
 
 # --- Fonts (spec §8) ---
