@@ -287,6 +287,24 @@ setup_rust() {
     success "$("$HOME/.cargo/bin/rustc" --version) is the default"
 }
 
+# --- §5 Java -----------------------------------------------------------------------
+
+# SDKMAN from get.sdkman.io. rcupdate=false because ~/.zshrc is a repo symlink; the
+# init block lives at the end of home/.zshrc. JDKs are installed with `sdk install java`.
+setup_java() {
+    step "Java (SDKMAN)"
+    local sdkman_dir="$HOME/.sdkman"
+    if [[ -s "$sdkman_dir/bin/sdkman-init.sh" ]]; then
+        # sdkman-init.sh is not `set -u` safe; run it in a subshell.
+        ( set +u; export SDKMAN_DIR="$sdkman_dir"; source "$sdkman_dir/bin/sdkman-init.sh"; sdk selfupdate ) \
+            || warn "sdk selfupdate failed"
+    else
+        curl -fsSL "https://get.sdkman.io?rcupdate=false" | bash
+    fi
+    [[ -s "$sdkman_dir/bin/sdkman-init.sh" ]] || return 1
+    success "SDKMAN ready ($(pretty "$sdkman_dir"))"
+}
+
 # --- §11 Editors and terminal --------------------------------------------------------
 
 setup_editors() {
@@ -372,6 +390,7 @@ main() {
     fi
     setup_node || true
     setup_rust || warn "Rust not installed"
+    setup_java || warn "SDKMAN not installed"
     setup_editors
     setup_macos
     summary

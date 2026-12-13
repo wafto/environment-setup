@@ -121,6 +121,14 @@ keg-only); once 8.7 is out it becomes its own versioned formula and `bin/install
   `bin/install` runs `rustup update` instead.
 - Not the brew `rust`/`rustup` formulae: the official installer is the upstream path.
 
+### Java
+- [x] SDKMAN via `curl -fsSL "https://get.sdkman.io?rcupdate=false" | bash` into `~/.sdkman`
+  (`rcupdate=false` because `~/.zshrc` is a repo symlink; the init block is the last thing in
+  `.zshrc`, since `sdkman-init.sh` must come after every other `PATH` change). When already
+  installed, `bin/install` runs `sdk selfupdate` instead.
+- JDKs, Maven and Gradle are installed per need with `sdk install <candidate>`; none by default.
+- Not the brew `openjdk` formulae: SDKMAN switches versions per shell or per project (`.sdkmanrc`).
+
 ### Go
 - [x] `go` via brew (`brew bundle` upgrades it when outdated); `~/go/bin` (binaries from
   `go install`) on `PATH` in `.exports`
@@ -218,6 +226,7 @@ logout/restart to take effect; the script says so at the end.
 - [x] `brew bundle cleanup` (report only, no `--force`): list installed items missing from the Brewfile
 - [x] `fnm install --lts` and set it as default
 - [ ] `rustup update`
+- [ ] `sdk selfupdate`
 - [x] `composer self-update && composer global update`
 - [x] `valet restart` (picks up upgraded PHP versions)
 - [x] `softwareupdate -l` (report only, never installs)
