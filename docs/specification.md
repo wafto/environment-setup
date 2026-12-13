@@ -126,17 +126,23 @@ keg-only); once 8.7 is out it becomes its own versioned formula and `bin/install
   `go install`) on `PATH` in `.exports`
 
 ### Java
-- [x] `openjdk@25` (LTS) via brew. It is keg-only, so `bin/install` symlinks it with
-  `sudo ln -sfn $(brew --prefix)/opt/openjdk@25/libexec/openjdk.jdk
-  /Library/Java/JavaVirtualMachines/openjdk-25.jdk`, so macOS (`/usr/libexec/java_home`)
-  sees it.
-- [x] `.exports` sets `JAVA_HOME=$(/usr/libexec/java_home -v 25)` and puts `$JAVA_HOME/bin`
-  on `PATH`.
-- Check with `/usr/libexec/java_home -V` and `java -version`. Uninstall with
-  `brew uninstall openjdk@25` and `sudo rm /Library/Java/JavaVirtualMachines/openjdk-25.jdk`.
+- [x] `openjdk@25` (LTS, default) and `openjdk@21` (LTS) via brew. They are keg-only, so
+  `bin/install` symlinks each with `sudo ln -sfn
+  $(brew --prefix)/opt/openjdk@N/libexec/openjdk.jdk
+  /Library/Java/JavaVirtualMachines/openjdk-N.jdk`, so macOS (`/usr/libexec/java_home`)
+  sees them.
+- [x] `.exports` sets `JAVA_HOME=$(/usr/libexec/java_home -F -v 25)` and puts
+  `$JAVA_HOME/bin` on `PATH`. `-F` matters: without it `java_home` silently returns
+  another JDK when the requested one is missing.
+- [x] `jdk` function in `.functions` switches the current shell (`jdk 21`, `jdk 25`):
+  it resets `JAVA_HOME` and swaps its `bin` on `PATH`. `jdk` alone lists registered JDKs.
+- Check with `jdk` (or `/usr/libexec/java_home -V`) and `java -version`. Uninstall a
+  version with `brew uninstall openjdk@N` and
+  `sudo rm /Library/Java/JavaVirtualMachines/openjdk-N.jdk`.
 - [x] `maven` via brew. The formula depends on unversioned `openjdk`, so brew installs it
-  too, but brew's `mvn` wrapper only falls back to it when `JAVA_HOME` is unset; with
-  `.exports` it runs on JDK 25. Check with `mvn -version` (its "Java version" line).
+  too, but brew's `mvn` wrapper only falls back to it when `JAVA_HOME` is unset; it runs
+  on whichever JDK `JAVA_HOME` points to. Check with `mvn -version` (its "Java version"
+  line).
 
 ---
 
@@ -248,7 +254,7 @@ Rejected on purpose; the scripts ignore these.
 | pecl | Replaced by `shivammathur/extensions` formulae |
 | pyenv, pyenv-virtualenv | Replaced by uv |
 | zsh (brew) | macOS zsh is recent enough |
-| openjdk, openjdk@17, openjdk@21 | Pinned to `openjdk@25` (LTS); `openjdk` still arrives as a `maven` dependency, unused while `JAVA_HOME` is set |
+| openjdk, openjdk@17 | Only the `openjdk@25` and `openjdk@21` LTS releases are managed; `openjdk` still arrives as a `maven` dependency, unused while `JAVA_HOME` is set |
 | Android Studio, Android SDK | Not needed |
 | ruby (brew) | Not needed |
 | wxwidgets, libusb | One-off project dependencies |

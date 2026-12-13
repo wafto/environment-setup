@@ -13,7 +13,8 @@ BACKUP_USED=0
 
 PHP_DEFAULT="8.6"
 PHP_VERSIONS=(8.6 8.5 8.4 8.3)
-JAVA_VERSION="25"
+JAVA_DEFAULT="25"
+JAVA_VERSIONS=(25 21)
 COMPOSER_GLOBALS=(
     laravel/pint
     laravel/valet
@@ -290,21 +291,28 @@ setup_rust() {
 
 # --- §5 Java -----------------------------------------------------------------------
 
-# openjdk@$JAVA_VERSION is keg-only: symlink it into the system JVM directory so
-# /usr/libexec/java_home (used by .exports) and the /usr/bin/java stub find it.
+# openjdk@N formulae are keg-only: symlink each into the system JVM directory so
+# /usr/libexec/java_home (used by .exports and `jdk`) and the /usr/bin/java stub find
+# them. JAVA_DEFAULT is the one .exports selects; switch per shell with `jdk 21`.
 setup_java() {
-    step "Java (openjdk@$JAVA_VERSION)"
-    local jdk dest
-    jdk="$(brew --prefix)/opt/openjdk@$JAVA_VERSION/libexec/openjdk.jdk"
-    dest="/Library/Java/JavaVirtualMachines/openjdk-$JAVA_VERSION.jdk"
-    if [[ ! -d "$jdk" ]]; then
-        warn "openjdk@$JAVA_VERSION is not installed (Brewfile failed?), skipping Java setup"
+    step "Java (openjdk ${JAVA_VERSIONS[*]}, default $JAVA_DEFAULT)"
+    local v jdk dest
+    for v in "${JAVA_VERSIONS[@]}"; do
+        jdk="$(brew --prefix)/opt/openjdk@$v/libexec/openjdk.jdk"
+        dest="/Library/Java/JavaVirtualMachines/openjdk-$v.jdk"
+        if [[ ! -d "$jdk" ]]; then
+            warn "openjdk@$v is not installed (Brewfile failed?), skipping it"
+            continue
+        fi
+        if [[ "$(readlink "$dest" 2>/dev/null)" != "$jdk" ]]; then
+            sudo ln -sfn "$jdk" "$dest"
+        fi
+        success "$("/usr/libexec/java_home" -F -v "$v") registered"
+    done
+    if ! /usr/libexec/java_home -F -v "$JAVA_DEFAULT" &>/dev/null; then
+        warn "default JDK $JAVA_DEFAULT is not registered"
         return 1
     fi
-    if [[ "$(readlink "$dest" 2>/dev/null)" != "$jdk" ]]; then
-        sudo ln -sfn "$jdk" "$dest"
-    fi
-    success "$("/usr/libexec/java_home" -v "$JAVA_VERSION") registered"
 }
 
 # --- §11 Editors and terminal --------------------------------------------------------
