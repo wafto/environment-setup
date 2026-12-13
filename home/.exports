@@ -20,17 +20,5 @@ export PATH="$HOME/go/bin:$PATH"
 # Laravel CLI (after Composer, so it wins over any old Composer-based `laravel`)
 export PATH="$HOME/.laravel/bin:$PATH"
 
-# Java defaults to the latest release: Homebrew's unversioned `openjdk` (27 today),
-# via the openjdk.jdk link bin/install makes in /Library/Java/JavaVirtualMachines. The
-# link targets opt/openjdk, so it follows brew upgrades (28, ...). Not `java_home -v
-# 27+`: it rejects `+` with -F and, without -F, silently returns any JDK.
-# openjdk@25/@21 are also registered; switch per shell with `jdk 25` / `jdk 21`.
-if [[ -x /Library/Java/JavaVirtualMachines/openjdk.jdk/Contents/Home/bin/java ]]; then
-    export JAVA_HOME="/Library/Java/JavaVirtualMachines/openjdk.jdk/Contents/Home"
-    export PATH="$JAVA_HOME/bin:$PATH"
-else
-    unset JAVA_HOME
-fi
-
 # Visual Studio Code CLI (`code`)
 export PATH="$PATH:/Applications/Visual Studio Code.app/Contents/Resources/app/bin"

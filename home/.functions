@@ -22,23 +22,6 @@ npm-fresh() {
 xdebug-on()  { "$DOTFILES_DIR/bin/xdebug" on "$@"; }
 xdebug-off() { "$DOTFILES_DIR/bin/xdebug" off "$@"; }
 
-# Switch the JDK for the current shell: `jdk 21`, `jdk 25`. With no argument, list
-# the registered JDKs. New shells start on the default from .exports.
-jdk() {
-    if (( ! $# )); then
-        /usr/libexec/java_home -V
-        return
-    fi
-    local home
-    home="$(/usr/libexec/java_home -F -v "$1" 2>/dev/null)" || {
-        print -u2 "jdk: no JDK $1 registered (see: jdk)"; return 1
-    }
-    [[ -n $JAVA_HOME ]] && path=(${path:#$JAVA_HOME/bin})
-    export JAVA_HOME="$home"
-    path=("$JAVA_HOME/bin" $path)
-    java -version
-}
-
 # gcai — generate a Conventional Commits message for staged changes with Claude, review, commit.
 #
 #   gcai                   generate a message from the staged diff, then ask

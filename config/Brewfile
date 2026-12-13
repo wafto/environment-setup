@@ -60,13 +60,6 @@ brew "shivammathur/extensions/pcov@8.3"
 # --- Node (spec §5) ---
 brew "fnm"
 
-# --- Java (spec §5) — keg-only; JAVA_HOME and PATH are set in .exports (latest openjdk),
-# switch per shell with `jdk 21` / `jdk 25` (.functions) ---
-brew "openjdk@25"
-brew "openjdk@21"
-# Unversioned: current release (27 today, not LTS); moves to 28 when it ships.
-brew "openjdk"
-
 # --- Fonts (spec §8) ---
 cask "font-fira-code"
 cask "font-jetbrains-mono-nerd-font"

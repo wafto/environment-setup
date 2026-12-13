@@ -13,10 +13,6 @@ BACKUP_USED=0
 
 PHP_DEFAULT="8.6"
 PHP_VERSIONS=(8.6 8.5 8.4 8.3)
-# Homebrew formulae; unversioned `openjdk` is the current release (27 today)
-# JAVA_DEFAULT is the formula .exports selects (via its JVM link, so it follows upgrades)
-JAVA_DEFAULT="openjdk"
-JAVA_FORMULAE=(openjdk@25 openjdk@21 openjdk)
 COMPOSER_GLOBALS=(
     laravel/pint
     laravel/valet
@@ -291,37 +287,6 @@ setup_rust() {
     success "$("$HOME/.cargo/bin/rustc" --version) is the default"
 }
 
-# --- §5 Java -----------------------------------------------------------------------
-
-# openjdk formulae are keg-only: symlink each into the system JVM directory so
-# /usr/libexec/java_home (used by .exports and `jdk`) and the /usr/bin/java stub find
-# them (openjdk@N -> openjdk-N.jdk, openjdk -> openjdk.jdk). JAVA_DEFAULT is the one
-# .exports selects; switch per shell with `jdk 25` / `jdk 21`.
-setup_java() {
-    step "Java (${JAVA_FORMULAE[*]}, default $JAVA_DEFAULT)"
-    local f jdk dest jvms="/Library/Java/JavaVirtualMachines"
-    # Left behind by the old openjdk@27 entry; would register the same JDK twice
-    if [[ -L "$jvms/openjdk-27.jdk" ]]; then
-        sudo rm "$jvms/openjdk-27.jdk"
-    fi
-    for f in "${JAVA_FORMULAE[@]}"; do
-        jdk="$(brew --prefix)/opt/$f/libexec/openjdk.jdk"
-        dest="$jvms/${f/@/-}.jdk"
-        if [[ ! -d "$jdk" ]]; then
-            warn "$f is not installed (Brewfile failed?), skipping it"
-            continue
-        fi
-        if [[ "$(readlink "$dest" 2>/dev/null)" != "$jdk" ]]; then
-            sudo ln -sfn "$jdk" "$dest"
-        fi
-        success "$f registered at $dest"
-    done
-    if [[ ! -x "$jvms/${JAVA_DEFAULT/@/-}.jdk/Contents/Home/bin/java" ]]; then
-        warn "default JDK $JAVA_DEFAULT is not registered"
-        return 1
-    fi
-}
-
 # --- §11 Editors and terminal --------------------------------------------------------
 
 setup_editors() {
@@ -407,7 +372,6 @@ main() {
     fi
     setup_node || true
     setup_rust || warn "Rust not installed"
-    setup_java || warn "Java not registered"
     setup_editors
     setup_macos
     summary

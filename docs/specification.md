@@ -125,25 +125,6 @@ keg-only); once 8.7 is out it becomes its own versioned formula and `bin/install
 - [x] `go` via brew (`brew bundle` upgrades it when outdated); `~/go/bin` (binaries from
   `go install`) on `PATH` in `.exports`
 
-### Java
-- [x] `openjdk@25` (LTS), `openjdk@21` (LTS) and the unversioned `openjdk` (default)
-  (current release, 27 today, not LTS; it moves to 28 when that ships) via brew. They
-  are keg-only, so `bin/install` symlinks each with `sudo ln -sfn
-  $(brew --prefix)/opt/<formula>/libexec/openjdk.jdk
-  /Library/Java/JavaVirtualMachines/openjdk-N.jdk` (`openjdk.jdk` for the unversioned
-  one), so macOS (`/usr/libexec/java_home`) sees them. It also removes the stale
-  `openjdk-27.jdk` link left by the former `openjdk@27` entry.
-- [x] `.exports` sets `JAVA_HOME=/Library/Java/JavaVirtualMachines/openjdk.jdk/Contents/Home`
-  (when it exists) and puts `$JAVA_HOME/bin` on `PATH`. The link targets
-  `opt/openjdk`, so the default follows brew upgrades (27 today, 28 next). Not
-  `java_home -v 27+`: `java_home` rejects `+` with `-F`, and without `-F` it silently
-  returns another JDK when the requested one is missing.
-- [x] `jdk` function in `.functions` switches the current shell (`jdk 21`, `jdk 25`, `jdk 27`):
-  it resets `JAVA_HOME` and swaps its `bin` on `PATH`. `jdk` alone lists registered JDKs.
-- Check with `jdk` (or `/usr/libexec/java_home -V`) and `java -version`. Uninstall a
-  version with `brew uninstall openjdk@N` and
-  `sudo rm /Library/Java/JavaVirtualMachines/openjdk-N.jdk`.
-
 ---
 
 ## 6. Databases and services
@@ -254,8 +235,6 @@ Rejected on purpose; the scripts ignore these.
 | pecl | Replaced by `shivammathur/extensions` formulae |
 | pyenv, pyenv-virtualenv | Replaced by uv |
 | zsh (brew) | macOS zsh is recent enough |
-| openjdk@17, openjdk@27 | Only `openjdk@25`, `openjdk@21` (LTS) and unversioned `openjdk` (current release) are managed |
-| maven | Not needed; use a project's `./mvnw` wrapper |
 | Android Studio, Android SDK | Not needed |
 | ruby (brew) | Not needed |
 | wxwidgets, libusb | One-off project dependencies |

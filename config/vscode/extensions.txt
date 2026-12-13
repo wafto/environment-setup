@@ -35,7 +35,6 @@ stringham.move-ts
 swiftlang.swift-vscode
 tomoki1207.pdf
 vitest.explorer
-vscjava.vscode-gradle
 vue.volar
 whizkydee.material-palenight-theme
 wix.vscode-import-cost
