@@ -134,6 +134,9 @@ keg-only); once 8.7 is out it becomes its own versioned formula and `bin/install
   on `PATH`.
 - Check with `/usr/libexec/java_home -V` and `java -version`. Uninstall with
   `brew uninstall openjdk@25` and `sudo rm /Library/Java/JavaVirtualMachines/openjdk-25.jdk`.
+- [x] `maven` via brew. The formula depends on unversioned `openjdk`, so brew installs it
+  too, but brew's `mvn` wrapper only falls back to it when `JAVA_HOME` is unset; with
+  `.exports` it runs on JDK 25. Check with `mvn -version` (its "Java version" line).
 
 ---
 
@@ -245,7 +248,7 @@ Rejected on purpose; the scripts ignore these.
 | pecl | Replaced by `shivammathur/extensions` formulae |
 | pyenv, pyenv-virtualenv | Replaced by uv |
 | zsh (brew) | macOS zsh is recent enough |
-| openjdk, openjdk@17, openjdk@21 | Pinned to `openjdk@25` (LTS) |
+| openjdk, openjdk@17, openjdk@21 | Pinned to `openjdk@25` (LTS); `openjdk` still arrives as a `maven` dependency, unused while `JAVA_HOME` is set |
 | Android Studio, Android SDK | Not needed |
 | ruby (brew) | Not needed |
 | wxwidgets, libusb | One-off project dependencies |

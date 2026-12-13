@@ -62,6 +62,8 @@ brew "fnm"
 
 # --- Java (spec §5) — keg-only; JAVA_HOME and PATH are set in .exports ---
 brew "openjdk@25"
+# Pulls in unversioned `openjdk` as a dependency; its mvn wrapper honours JAVA_HOME (25)
+brew "maven"
 
 # --- Fonts (spec §8) ---
 cask "font-fira-code"
