@@ -13,7 +13,7 @@ BACKUP_USED=0
 
 PHP_DEFAULT="8.6"
 PHP_VERSIONS=(8.6 8.5 8.4 8.3)
-JAVA_VERSION="21"
+JAVA_VERSION="25"
 COMPOSER_GLOBALS=(
     laravel/pint
     laravel/valet
@@ -290,7 +290,7 @@ setup_rust() {
 
 # --- §5 Java -----------------------------------------------------------------------
 
-# openjdk@21 is keg-only: symlink it into the system JVM directory so
+# openjdk@$JAVA_VERSION is keg-only: symlink it into the system JVM directory so
 # /usr/libexec/java_home (used by .exports) and the /usr/bin/java stub find it.
 setup_java() {
     step "Java (openjdk@$JAVA_VERSION)"

@@ -20,9 +20,9 @@ export PATH="$HOME/go/bin:$PATH"
 # Laravel CLI (after Composer, so it wins over any old Composer-based `laravel`)
 export PATH="$HOME/.laravel/bin:$PATH"
 
-# Java 21 (Homebrew openjdk@21, symlinked into /Library/Java/JavaVirtualMachines by
-# bin/install). java_home -v 21 picks whichever 21.x is registered.
-if JAVA_HOME="$(/usr/libexec/java_home -v 21 2>/dev/null)"; then
+# Java 25 (Homebrew openjdk@25, symlinked into /Library/Java/JavaVirtualMachines by
+# bin/install). java_home -v 25 picks whichever 25.x is registered.
+if JAVA_HOME="$(/usr/libexec/java_home -v 25 2>/dev/null)"; then
     export JAVA_HOME
     export PATH="$JAVA_HOME/bin:$PATH"
 else

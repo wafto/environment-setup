@@ -61,7 +61,7 @@ brew "shivammathur/extensions/pcov@8.3"
 brew "fnm"
 
 # --- Java (spec §5) — keg-only; JAVA_HOME and PATH are set in .exports ---
-brew "openjdk@21"
+brew "openjdk@25"
 
 # --- Fonts (spec §8) ---
 cask "font-fira-code"
