@@ -143,10 +143,6 @@ keg-only); once 8.7 is out it becomes its own versioned formula and `bin/install
 - Check with `jdk` (or `/usr/libexec/java_home -V`) and `java -version`. Uninstall a
   version with `brew uninstall openjdk@N` and
   `sudo rm /Library/Java/JavaVirtualMachines/openjdk-N.jdk`.
-- [x] `maven` via brew. The formula depends on unversioned `openjdk`, so brew installs it
-  too, but brew's `mvn` wrapper only falls back to it when `JAVA_HOME` is unset; it runs
-  on whichever JDK `JAVA_HOME` points to. Check with `mvn -version` (its "Java version"
-  line).
 
 ---
 
@@ -258,7 +254,8 @@ Rejected on purpose; the scripts ignore these.
 | pecl | Replaced by `shivammathur/extensions` formulae |
 | pyenv, pyenv-virtualenv | Replaced by uv |
 | zsh (brew) | macOS zsh is recent enough |
-| openjdk@17, openjdk@27 | Only `openjdk@25`, `openjdk@21` (LTS) and unversioned `openjdk` (current release, also a `maven` dependency) are managed |
+| openjdk@17, openjdk@27 | Only `openjdk@25`, `openjdk@21` (LTS) and unversioned `openjdk` (current release) are managed |
+| maven | Not needed; use a project's `./mvnw` wrapper |
 | Android Studio, Android SDK | Not needed |
 | ruby (brew) | Not needed |
 | wxwidgets, libusb | One-off project dependencies |

@@ -65,9 +65,7 @@ brew "fnm"
 brew "openjdk@25"
 brew "openjdk@21"
 # Unversioned: current release (27 today, not LTS); moves to 28 when it ships.
-# Also a `maven` dependency, whose mvn wrapper honours JAVA_HOME
 brew "openjdk"
-brew "maven"
 
 # --- Fonts (spec §8) ---
 cask "font-fira-code"
