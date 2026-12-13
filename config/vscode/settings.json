@@ -29,7 +29,6 @@
     "workbench.colorTheme": "Palenight (Mild Contrast)",
     "workbench.iconTheme": "material-icon-theme",
     "files.trimTrailingWhitespace": true,
-    "dart.flutterSdkPath": "/Users/wafto/Development/flutter",
     "python.defaultInterpreterPath": "/opt/homebrew/bin/python3.13",
     "github.copilot.enable": {
         "*": false,
