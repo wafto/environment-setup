@@ -25,7 +25,6 @@ Status legend:
 **Non-goals**
 - Installing Xcode.app itself (too large; install manually from the App Store if needed).
 - App Store apps (no `mas`); they are installed manually.
-- Flutter SDK (set up manually, see §5).
 - Claude Code configuration (`~/.claude` stays outside this repo).
 
 ---
@@ -126,11 +125,15 @@ keg-only); once 8.7 is out it becomes its own versioned formula and `bin/install
 - [x] `go` via brew (`brew bundle` upgrades it when outdated); `~/go/bin` (binaries from
   `go install`) on `PATH` in `.exports`
 
-### Mobile
-- [x] Android Studio — installed manually (bundles its own JDK)
-- [x] `ANDROID_HOME` and platform-tools on `PATH` in `.exports`
-- Flutter: installed manually, not managed by this repo. iOS builds also need Xcode.app
-  and CocoaPods, both installed manually.
+### Java
+- [x] `openjdk@21` (LTS) via brew. It is keg-only, so `bin/install` symlinks it with
+  `sudo ln -sfn $(brew --prefix)/opt/openjdk@21/libexec/openjdk.jdk
+  /Library/Java/JavaVirtualMachines/openjdk-21.jdk`, so macOS (`/usr/libexec/java_home`)
+  sees it.
+- [x] `.exports` sets `JAVA_HOME=$(/usr/libexec/java_home -v 21)` and puts `$JAVA_HOME/bin`
+  on `PATH`.
+- Check with `/usr/libexec/java_home -V` and `java -version`. Uninstall with
+  `brew uninstall openjdk@21` and `sudo rm /Library/Java/JavaVirtualMachines/openjdk-21.jdk`.
 
 ---
 
@@ -152,8 +155,7 @@ keg-only); once 8.7 is out it becomes its own versioned formula and `bin/install
 
 Installed manually (downloaded from the vendor), not managed by the Brewfile; listed in the
 README: Zed, Visual Studio Code, Claude, ChatGPT, Docker Desktop, DBngin, Postman, Figma,
-Obsidian, Slack, WhatsApp, Google Chrome, AppCleaner, The Unarchiver, VLC, Tailscale,
-Android Studio.
+Obsidian, Slack, WhatsApp, Google Chrome, AppCleaner, The Unarchiver, VLC, Tailscale.
 
 ---
 
@@ -243,13 +245,14 @@ Rejected on purpose; the scripts ignore these.
 | pecl | Replaced by `shivammathur/extensions` formulae |
 | pyenv, pyenv-virtualenv | Replaced by uv |
 | zsh (brew) | macOS zsh is recent enough |
-| openjdk, openjdk@17 | Android Studio bundles its own JDK |
-| ruby (brew) | Not needed (CocoaPods is manual) |
+| openjdk, openjdk@17 | Pinned to `openjdk@21` (LTS) |
+| Android Studio, Android SDK | Not needed |
+| ruby (brew) | Not needed |
 | wxwidgets, libusb | One-off project dependencies |
 | pkhex-cli, opencode | Not needed |
 | iterm2 | Ghostty is the terminal |
 | hiddenbar, ollama, caffeinated, wispr-flow, amazon-chime | Not needed |
-| flutter, fvm | Flutter is set up manually |
+| flutter, fvm | Not needed |
 | mas | App Store apps are installed manually |
 | Global npm packages | Use `npx` |
 | Mackup / settings sync | Out of scope |

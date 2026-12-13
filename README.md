@@ -37,7 +37,6 @@ These apps are not in the Brewfile; download and install them from their vendors
 - [The Unarchiver](https://theunarchiver.com)
 - [VLC](https://www.videolan.org/vlc/)
 - [Tailscale](https://tailscale.com/download/mac)
-- [Android Studio](https://developer.android.com/studio)
 
 Install Zed and VS Code before running `./bin/install` (or re-run it afterwards) so their
 config gets linked and the VS Code extensions get installed. For VS Code, run

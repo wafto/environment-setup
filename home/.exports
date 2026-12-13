@@ -20,13 +20,13 @@ export PATH="$HOME/go/bin:$PATH"
 # Laravel CLI (after Composer, so it wins over any old Composer-based `laravel`)
 export PATH="$HOME/.laravel/bin:$PATH"
 
-# Android SDK (installed by Android Studio)
-export ANDROID_HOME="$HOME/Library/Android/sdk"
-export PATH="$PATH:$ANDROID_HOME/platform-tools:$ANDROID_HOME/emulator:$ANDROID_HOME/cmdline-tools/latest/bin"
-
-# Java: the JDK bundled with Android Studio (no separate openjdk)
-if [[ -d "/Applications/Android Studio.app/Contents/jbr/Contents/Home" ]]; then
-    export JAVA_HOME="/Applications/Android Studio.app/Contents/jbr/Contents/Home"
+# Java 21 (Homebrew openjdk@21, symlinked into /Library/Java/JavaVirtualMachines by
+# bin/install). java_home -v 21 picks whichever 21.x is registered.
+if JAVA_HOME="$(/usr/libexec/java_home -v 21 2>/dev/null)"; then
+    export JAVA_HOME
+    export PATH="$JAVA_HOME/bin:$PATH"
+else
+    unset JAVA_HOME
 fi
 
 # Visual Studio Code CLI (`code`)
