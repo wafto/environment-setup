@@ -21,6 +21,7 @@ brew "zsh-autosuggestions"
 brew "jandedobbeleer/oh-my-posh/oh-my-posh"
 brew "mole"
 brew "shellcheck"
+cask "codex" # Codex CLI is distributed as a cask
 
 # --- PHP (spec §5) — explicit versions; the tap's plain "php" tracks the newest release ---
 # php@8.6 is an alias of the tap's plain "php" (the newest release) until 8.7 ships.

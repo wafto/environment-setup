@@ -42,6 +42,28 @@ Install Zed and VS Code before running `./bin/install` (or re-run it afterwards)
 config gets linked and the VS Code extensions get installed. For VS Code, run
 "Shell Command: Install 'code' command in PATH" from the command palette first.
 
+## AI commit messages
+
+`gcai` generates a Conventional Commits message from staged changes, then lets you
+commit, edit, regenerate, or quit. The installer installs both provider CLIs
+(`claude` and `codex`); authenticate the provider you choose before using it.
+
+```zsh
+gcai                            # Claude
+gcai --provider openai           # OpenAI via Codex CLI (codex is also accepted)
+gcai --provider openai -y        # generate and commit without review
+COMMIT_MODEL=haiku gcai          # choose a model for this invocation
+gcai 'fix: handle empty input'   # exact message, no AI
+```
+
+To make OpenAI your default, add `export COMMIT_PROVIDER=openai` to your shell
+configuration. `--provider claude` overrides that default for one invocation.
+`COMMIT_MODEL` selects a model supported by the chosen provider; when unset,
+Claude uses `haiku` and Codex uses its configured default. `COMMIT_MAX_BYTES`
+limits the diff sent to either provider (default: 60000).
+Provider logs are hidden to keep the terminal clean. Run `COMMIT_DEBUG=1 gcai`
+to show them when troubleshooting.
+
 ## Layout
 
 - `bin/` — `install`, plus helpers `xdebug` and `exclude-from-spotlight` (`update` planned)

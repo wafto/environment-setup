@@ -71,6 +71,7 @@ docs/           this specification and other notes
 - [x] oh-my-posh (tap `jandedobbeleer/oh-my-posh`)
 - [x] mole
 - [x] shellcheck — lint the scripts in this repo
+- [x] codex — OpenAI Codex CLI (Homebrew cask)
 - [x] PHP and extensions (see §5; Composer is not a brew formula here)
 - [x] fnm (see §5)
 
@@ -174,6 +175,12 @@ Shell: macOS zsh + oh-my-posh prompt + zsh-autosuggestions. No Oh My Zsh.
   provides what Oh My Zsh used to: history settings, `compinit`, case-insensitive completion
 - [x] `home/.aliases`, `home/.exports`, `home/.functions` sourced from `.zshrc`
   (contents of the current `~/.alias` and the git aliases actually used move into `.aliases`)
+- [x] `gcai` generates Conventional Commits messages from staged changes using Claude
+  by default, or OpenAI via the Codex CLI. Select with `--provider` or `COMMIT_PROVIDER`
+  (`claude`, `openai`, or `codex`); `COMMIT_MODEL` overrides the selected provider's model.
+  Review, edit, regenerate, or quit before committing; `-y` skips review. An explicit
+  message bypasses AI. Provider CLIs must already be installed and authenticated.
+  Provider logs are hidden by default; `COMMIT_DEBUG=1` shows them for troubleshooting.
 - [x] oh-my-posh theme: current `~/.ZSHThemes.json` moves to `config/oh-my-posh/theme.omp.json`
 - [x] `~/.hushlogin` (suppress "Last login" banner)
 - [ ] Optional untracked `~/.zshrc.local` sourced last for machine-specific config

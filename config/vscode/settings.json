@@ -40,5 +40,6 @@
     "claudeCode.preferredLocation": "panel",
     "accessibility.signalOptions.volume": 0,
     "intelephense.diagnostics.argumentCount": "off",
-    "claudeCode.hideOnboarding": true
+    "claudeCode.hideOnboarding": true,
+    "redhat.telemetry.enabled": true
 }
